@@ -124,6 +124,7 @@ builder.Services.AddScoped<IDeliveryRepository, DeliveryRepository>();
 builder.Services.AddScoped<IDeliveryPointRepository, DeliveryPointRepository>();
 builder.Services.AddScoped<IDeliveryPointProductRepository, DeliveryPointProductRepository>();
 
+
 // Register Services
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -133,6 +134,11 @@ builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IDeliveryService, DeliveryService>();
 builder.Services.AddScoped<ICourierService, CourierService>();
 builder.Services.AddScoped<IRouteService, RouteService>();
+builder.Services.AddScoped<IDeliveryService, DeliveryService>();
+builder.Services.AddScoped<IDeliveryValidationService, DeliveryValidationService>();
+builder.Services.AddScoped<IDeliveryCreationService, DeliveryCreationService>();
+builder.Services.AddScoped<IDeliveryGenerationService, DeliveryGenerationService>();
+builder.Services.AddScoped<IDeliveryPointService, DeliveryPointService>();
 
 // Register HttpClient for OpenStreetMapService
 builder.Services.AddHttpClient<IOpenStreetMapService, OpenStreetMapService>();
