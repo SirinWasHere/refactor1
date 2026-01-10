@@ -1,15 +1,19 @@
 using CourierManagementSystem.Api.Models.DTOs.Requests;
 using CourierManagementSystem.Api.Models.DTOs.Responses;
+using CourierManagementSystem.Api.Constants;
+
 
 namespace CourierManagementSystem.Api.Services;
 
 public class RouteService : IRouteService
 {
     private readonly IOpenStreetMapService _openStreetMapService;
+    private readonly RouteConstants _routeConstants;
 
-    public RouteService(IOpenStreetMapService openStreetMapService)
+    public RouteService(IOpenStreetMapService openStreetMapService, RouteConstants routeConstants)
     {
         _openStreetMapService = openStreetMapService;
+        _routeConstants = routeConstants;
     }
 
     public async Task<RouteCalculationResponse> CalculateRouteAsync(RouteCalculationRequest request)
@@ -40,9 +44,7 @@ public class RouteService : IRouteService
             totalDistance += distance;
         }
 
-        // Assuming average speed of 40 km/h in urban areas
-        const decimal averageSpeedKmh = 40m;
-        var durationHours = totalDistance / averageSpeedKmh;
+        var durationHours = totalDistance / _routeConstants.AverageSpeedKmh;
         var durationMinutes = (int)Math.Ceiling(durationHours * 60);
 
         // Add 5 minutes per delivery point for loading/unloading

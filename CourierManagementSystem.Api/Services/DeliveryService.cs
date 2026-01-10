@@ -4,6 +4,7 @@ using CourierManagementSystem.Api.Models.Entities;
 using CourierManagementSystem.Api.Models.DTOs.Requests;
 using CourierManagementSystem.Api.Models.DTOs.Responses;
 using CourierManagementSystem.Api.Repositories;
+using CourierManagementSystem.Api.Constants;
 
 namespace CourierManagementSystem.Api.Services;
 
@@ -16,6 +17,8 @@ public class DeliveryService : IDeliveryService
     private readonly IDeliveryPointRepository _deliveryPointRepository;
     private readonly IDeliveryPointProductRepository _deliveryPointProductRepository;
     private readonly IOpenStreetMapService _openStreetMapService;
+    private readonly RouteConstants _routeConstants;
+    
 
     public DeliveryService(
         IDeliveryRepository deliveryRepository,
@@ -24,7 +27,8 @@ public class DeliveryService : IDeliveryService
         IProductRepository productRepository,
         IDeliveryPointRepository deliveryPointRepository,
         IDeliveryPointProductRepository deliveryPointProductRepository,
-        IOpenStreetMapService openStreetMapService)
+        IOpenStreetMapService openStreetMapService, 
+        RouteConstants routeConstants)
     {
         _deliveryRepository = deliveryRepository;
         _userRepository = userRepository;
@@ -33,6 +37,7 @@ public class DeliveryService : IDeliveryService
         _deliveryPointRepository = deliveryPointRepository;
         _deliveryPointProductRepository = deliveryPointProductRepository;
         _openStreetMapService = openStreetMapService;
+        _routeConstants = routeConstants;
     }
 
     public async Task<List<DeliveryDto>> GetAllDeliveriesAsync(DateOnly? date, long? courierId, DeliveryStatus? status)
@@ -220,7 +225,7 @@ public class DeliveryService : IDeliveryService
                     break;
                 }
 
-                if (routeIndex >= 9)
+                if (routeIndex >= _routeConstants.MaxRouteNumber)
                 {
                     resultByDate.Warnings.Add("Слишком много маршрутов для одного дня");
                     break;
@@ -229,8 +234,8 @@ public class DeliveryService : IDeliveryService
                 var courier = couriers[routeIndex % couriers.Count];
                 var vehicle = vehicles[routeIndex % vehicles.Count];
 
-                var timeStart = new TimeOnly(9, 0).AddHours(routeIndex);
-                var timeEnd = new TimeOnly(18, 0);
+                var timeStart = new TimeOnly(_routeConstants.StartTime, 0).AddHours(routeIndex);
+                var timeEnd = new TimeOnly(_routeConstants.EndTime, 0);
 
                 var points = route.Route
                     .Select((point, index) => new DeliveryPointRequest
