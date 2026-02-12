@@ -39,13 +39,10 @@ public class RouteService : IRouteService
 
             totalDistance += distance;
         }
-
-        // Assuming average speed of 40 km/h in urban areas
         const decimal averageSpeedKmh = 40m;
         var durationHours = totalDistance / averageSpeedKmh;
         var durationMinutes = (int)Math.Ceiling(durationHours * 60);
 
-        // Add 5 minutes per delivery point for loading/unloading
         var totalDurationMinutes = durationMinutes + (request.Points.Count * 5);
 
         var response = new RouteCalculationResponse
@@ -54,7 +51,6 @@ public class RouteService : IRouteService
             DurationMinutes = totalDurationMinutes
         };
 
-        // Calculate suggested time window
         if (totalDurationMinutes > 0)
         {
             var startTime = TimeOnly.FromDateTime(DateTime.Now);

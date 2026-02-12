@@ -30,12 +30,10 @@ public class OpenStreetMapService : IOpenStreetMapService
                 var route = routes[0];
                 if (route.TryGetProperty("distance", out var distance))
                 {
-                    // Distance is in meters, convert to kilometers
                     return distance.GetDecimal() / 1000m;
                 }
             }
 
-            // Fallback to Haversine formula if API fails
             return CalculateHaversineDistance(lat1, lon1, lat2, lon2);
         }
         catch (Exception ex)
@@ -47,7 +45,7 @@ public class OpenStreetMapService : IOpenStreetMapService
 
     private decimal CalculateHaversineDistance(decimal lat1, decimal lon1, decimal lat2, decimal lon2)
     {
-        const double R = 6371; // Earth radius in kilometers
+        const double R = 6371;
 
         var dLat = ToRadians((double)(lat2 - lat1));
         var dLon = ToRadians((double)(lon2 - lon1));
