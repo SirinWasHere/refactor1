@@ -13,7 +13,7 @@ public class DeliveryPointRepository : IDeliveryPointRepository
         _context = context;
     }
 
-    public async Task<List<DeliveryPoint>> GetByDeliveryOrderBySequenceAsync(long deliveryId)
+    public async Task<List<DeliveryPoint>> GetByDeliveryIdOrderBySequenceAsync(long deliveryId)
     {
         return await _context.DeliveryPoints
             .Include(dp => dp.DeliveryPointProducts)
@@ -30,7 +30,7 @@ public class DeliveryPointRepository : IDeliveryPointRepository
             .ToListAsync();
     }
 
-    public async Task<DeliveryPoint?> GetByDeliveryAndSequenceAsync(long deliveryId, int sequence)
+    public async Task<DeliveryPoint?> GetByDeliveryIdAndSequenceAsync(long deliveryId, int sequence)
     {
         return await _context.DeliveryPoints
             .Include(dp => dp.DeliveryPointProducts)
