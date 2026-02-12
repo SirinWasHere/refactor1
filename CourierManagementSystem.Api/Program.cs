@@ -2,6 +2,7 @@ using CourierManagementSystem.Api.Configuration;
 using CourierManagementSystem.Api.Data;
 using CourierManagementSystem.Api.Middleware;
 using CourierManagementSystem.Api.Repositories;
+using CourierManagementSystem.Api.Constants;
 using CourierManagementSystem.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-
+builder.Services.AddSingleton<RouteConstants>();
 // Configure Swagger/OpenAPI
 builder.Services.AddSwaggerGen(options =>
 {
